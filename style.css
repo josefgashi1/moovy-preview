@@ -1,0 +1,399 @@
+/* moovy page styles. Every colour is a custom property named by its role; the values come from src/palette.js
+   (build.mjs writes them in where the PALETTE marker is). ?grey swaps in the approved grey box. */
+@font-face{font-family:'Bagel Fat One';src:url(assets/fonts/bagel-fat-one.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Figtree';src:url(assets/fonts/figtree.woff2) format('woff2');font-weight:300 900;font-style:normal;font-display:swap}
+:root{--stage:#12050B;--stage-ink:#FFF8F2;--stage-soft:#F9C4D6;--ground:#A3264F;--food:#F5EFE1;--page:#F8ECE8;--field:#FFFFFF;--field-ink:#2A1218;--ink:#2A1218;--ink-soft:#5E3B43;--paper:#FFF8F2;--btn:#7A1846;--btn-hover:#92205A;--btn-ink:#FFF8F2;--btn-deep:#FFF8F2;--btn-deep-hover:#F9C4D6;--btn-deep-ink:#7A1846;--heading:#7A1846;--error:#A3123F;--logo:#F2569B;--logo-stroke:#FFFFFF;--logo-deep:#7A1846;--shape:#F9C4D6;--shape-lid:#BFC2C9}
+html.grey{--stage:#2b2b2b;--stage-ink:#f2f2f2;--stage-soft:#c8c8c8;--ground:#cfcfcf;--food:#e2e2e2;--page:#e8e8e8;--field:#ffffff;--field-ink:#1f1f1f;--ink:#1f1f1f;--ink-soft:#4a4a4a;--paper:#f6f6f6;--btn:#1f1f1f;--btn-hover:#555555;--btn-ink:#f6f6f6;--btn-deep:#f2f2f2;--btn-deep-hover:#c8c8c8;--btn-deep-ink:#1f1f1f;--heading:#1f1f1f;--error:#1f1f1f;--logo:#f2f2f2;--logo-stroke:transparent;--logo-deep:transparent;--shape:#b9b9b9;--shape-lid:#9a9a9a}
+/* Text and buttons over the flavor room follow its ground: paper on a deep ground, ink on a light one. */
+html{--on:var(--paper);--on-fill:var(--ink);--b:var(--btn-deep);--b-ink:var(--btn-deep-ink);--b-hover:var(--btn-deep-hover)}
+html[data-ground=light]{--on:var(--ink);--on-fill:var(--paper);--b:var(--btn);--b-ink:var(--btn-ink);--b-hover:var(--btn-hover)}
+#flavors,html.js:not(.failed) #signup{--ink:var(--on);--ink-soft:var(--on);--paper:var(--on-fill);--btn:var(--b);--btn-ink:var(--b-ink);--btn-hover:var(--b-hover)}
+:root{
+  --display:'Bagel Fat One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{background:var(--stage);-webkit-text-size-adjust:100%;font-synthesis:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;color:var(--stage-ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wm{font-family:var(--display);line-height:1;letter-spacing:.005em;color:var(--logo);-webkit-text-stroke:.035em var(--logo-stroke);paint-order:stroke fill;
+  text-shadow:.02em .02em 0 var(--logo-deep),.04em .04em 0 var(--logo-deep),.06em .06em 0 var(--logo-deep),.08em .08em 0 var(--logo-deep),.1em .1em 0 var(--logo-deep)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity .45s ease}
+.ready #gl{opacity:1}
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;background:var(--stage);transition:opacity .35s ease,visibility .35s}
+#loader .wm{font-size:clamp(54px,9vw,96px)}
+#loader b{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
+#loader i{display:block;height:100%;background:var(--logo);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
+
+/* ---------- story ---------- */
+#story{position:relative;height:950vh;z-index:1;pointer-events:none}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cap{position:absolute;opacity:0;visibility:hidden;will-change:opacity,transform}
+.cap-hero{left:var(--pad);bottom:clamp(40px,9vh,92px);display:flex;flex-direction:column;gap:18px}
+.cap-hero p{font-size:clamp(18px,1.6vw,25px);white-space:nowrap;color:var(--stage-soft)}
+.hint{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--stage-soft)}
+.hint i{display:block;width:1.5px;height:44px;background:linear-gradient(var(--stage-ink),transparent);transform-origin:50% 0;animation:hint 2.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes hint{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* story captions: sized and placed from the jar's projected bounds in ui.js (font-size + transform are set there) */
+.cap-side{left:0;top:0;display:flex;flex-direction:column;gap:.9vw;align-items:flex-start}
+.cap h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.9vw,52px);line-height:1;color:var(--stage-ink);white-space:nowrap}
+.cap-side:has(.facts){align-items:center}
+.cap p.facts{display:flex;gap:1.4em;justify-content:center;font-size:clamp(17px,1.7vw,30px);font-weight:500;color:var(--stage-soft);white-space:nowrap}
+.still{display:none}
+
+/* ---------- flavors ---------- */
+#flavors{position:relative;z-index:2;height:330vh;margin-top:-200vh;color:var(--ink);pointer-events:none}
+#flavors .pin{opacity:0;visibility:hidden;touch-action:pan-y}
+#flavors .pin.on{pointer-events:auto}
+.fl-head{position:absolute;left:0;right:0;top:clamp(28px,7vh,110px);text-align:center;padding:0 16px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.fl-head h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,min(7.6vw,12.5vh),118px);line-height:.92;color:var(--ink);white-space:nowrap}
+.fl-head p{font-size:clamp(16px,min(1.35vw,2.9vh),21px);color:var(--ink-soft)}
+#grab{position:absolute;left:50%;top:50%;width:200px;height:220px;transform:translate(-50%,-50%);border-radius:28%;cursor:grab;touch-action:none}
+#grab:active{cursor:grabbing}
+@media (pointer:coarse){#grab{touch-action:pan-y}}   /* a thumb that starts on the jar can still scroll the page */
+.picker{display:flex;align-items:center;gap:12px}
+.arrow{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--page);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
+.arrow svg{width:20px;height:20px}
+.arrow:active{transform:scale(.92)}
+.fl-foot{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,48px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.dots button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.dots button:active{transform:scale(.96)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 30px;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-family:var(--display);font-size:24px;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn[disabled]{opacity:.6;cursor:default}
+.drag-hint{font-size:15px;color:var(--ink-soft)}
+@media (hover:hover) and (pointer:fine){
+  .dots button:not([aria-selected=true]):hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+}
+
+/* ---------- sign-up ---------- */
+#signup{position:relative;z-index:3;background:var(--page);color:var(--ink);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;padding:clamp(72px,12vh,140px) var(--pad) clamp(56px,10vh,110px);min-height:88vh;display:flex;align-items:center}
+.wrap{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
+.su-copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+#suTitle{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,76px);line-height:.95;white-space:nowrap;color:var(--ink)}
+.lead{font-size:clamp(18px,1.6vw,24px);margin-top:16px;color:var(--ink-soft)}
+#form{display:grid;gap:16px}
+#form[hidden]{display:none}
+.promise{font-size:17px;font-weight:500;color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.chips legend{font-size:15px;font-weight:600}
+.field input{font:inherit;font-size:17px;min-height:52px;width:100%;padding:8px 18px;border:2.5px solid var(--ink);border-radius:999px;background:var(--field);color:var(--field-ink)}
+.field input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.chips{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips legend{padding:0;margin-bottom:8px;float:left;width:100%}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:2.5px solid var(--ink);background:var(--field);font-weight:500;font-size:16px;transition:background .2s,color .2s}
+.chips input:checked+span{background:var(--ink);color:var(--paper)}
+.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+#form .btn{width:100%;margin-top:6px}
+.note{font-size:15px;font-weight:600;color:var(--ink)}.note:empty{display:none}
+.done{display:flex;flex-direction:column;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
+.done[hidden]{display:none}
+.done b{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,46px);line-height:1;color:var(--ink)}
+.done p{font-size:18px;color:var(--ink-soft)}
+.linkbtn{font:inherit;font-size:15px;min-height:44px;background:none;border:0;padding:8px 0;color:var(--ink);text-decoration:underline;cursor:pointer}
+/* sign-up states: a message under its own field, the line under the button, the button while it sends, a long name that must not widen the page */
+.err{font-size:15px;font-weight:600;color:var(--ink)}.err:empty{display:none}
+html.failed .err{color:var(--error)}
+.field input[aria-invalid=true]{border-width:3px}
+.consent{font-size:15px;color:var(--ink-soft)}.consent:empty{display:none}
+.consent a{color:inherit;text-decoration:underline}
+#form .btn[aria-disabled=true]{opacity:.6;cursor:progress}
+.su-card{min-width:0}
+.done{min-width:0;max-width:100%}
+.done b{max-width:100%;white-space:nowrap}
+.done b.wrap{white-space:normal;text-wrap:balance}
+.done p{max-width:100%;text-wrap:pretty}
+
+/* ---------- footer ---------- */
+.foot{position:relative;z-index:3;background:var(--stage);color:var(--stage-ink);padding:clamp(48px,9vh,96px) 16px 34px;text-align:center}
+.foot .wm{font-size:clamp(80px,16vw,220px);padding-bottom:.18em}
+.foot p{font-size:18px;color:var(--stage-soft)}
+.foot .btn{margin-top:26px}
+.social{display:flex;justify-content:center;gap:14px;margin-top:34px}
+.social a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--stage-ink);border:2px solid rgba(255,255,255,.4);transition:background .2s,color .2s,transform .15s}
+.social a:active{transform:scale(.97)}
+.social svg{width:24px;height:24px}
+.foot .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 22px;margin:30px auto 0;padding-top:14px;max-width:640px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:var(--stage-soft)}
+.foot .legal a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+@media (hover:hover) and (pointer:fine){
+  .social a:hover{background:var(--stage-ink);color:var(--stage)}
+  .foot .legal a:hover{text-decoration:underline}
+}
+
+/* ---------- phone ---------- */
+@media (pointer:coarse){#gl{height:100lvh}}
+@media (max-width:760px),(max-aspect-ratio:82/100){
+  .cap-hero{left:0;right:0;bottom:auto;top:39%;align-items:center;text-align:center;gap:10px}
+  .cap-hero p{font-size:17px}
+  .cap-hero .hint{justify-content:center}
+  .hint i{height:26px}
+  .cap-side{width:100%;align-items:center;text-align:center;gap:6px}
+  .cap p.facts{font-size:16px;gap:.9em;flex-wrap:wrap;white-space:normal;padding:0 14px}
+  .fl-head{top:clamp(20px,5vh,70px)}
+  .fl-head h2{font-size:clamp(34px,11.5vw,56px)}
+  /* arrows sit either side of the jar; the four tabs are a two by two grid under it */
+  .fl-foot{top:0;bottom:0;justify-content:flex-end;gap:10px;padding-bottom:16px;pointer-events:none}
+  .fl-foot>*,.picker>*{pointer-events:auto}
+  .picker{pointer-events:none;width:100%;justify-content:center}
+  .arrow{position:absolute;top:52%;margin-top:-22px}.arrow.prev{left:10px}.arrow.next{right:10px}
+  .dots{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100% - 32px,340px)}
+  .dots button{font-size:14px;padding:6px 8px}
+  .drag-hint{display:none}
+  .btn{min-height:50px;font-size:21px}
+  #form{gap:12px}
+  .promise{font-size:16px}
+  .field input{min-height:48px}
+  .chips{display:grid;grid-template-columns:1fr 1fr}
+  .chips legend{grid-column:1/-1;margin-bottom:0}
+  .chips span{width:100%;padding:6px 10px;font-size:15px}
+}
+
+/* ---------- reduced motion: six still scenes, nothing slides, nothing loops ---------- */
+.reduced #story{height:500vh}
+.reduced *,.reduced *::before,.reduced *::after{transition:none!important;animation:none!important}
+.reduced .hint i{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.hint i{transform:none}}
+
+/* ---------- the plain page: 3D cannot run, a load failed, or JavaScript is off ----------
+   Same words, same flavors, same form, as an ordinary page. The loader is never left up. */
+html:not(.js) #loader,html.failed #loader,html:not(.js) #gl,html.failed #gl{display:none}
+html:not(.js) #story,html.failed #story{height:auto;pointer-events:auto}
+html:not(.js) #story .pin,html.failed #story .pin{position:static;height:auto;overflow:visible;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(28px,6vh,56px);padding:clamp(48px,10vh,110px) var(--pad)}
+html:not(.js) #story h1,html.failed #story h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-family:var(--display);font-weight:400;font-size:clamp(84px,20vw,260px);line-height:.9;color:var(--stage-ink)}
+html:not(.js) .cap,html.failed .cap{position:static;opacity:1!important;visibility:visible!important;transform:none!important;align-items:center;text-align:center;width:auto}
+html:not(.js) .cap h2,html.failed .cap h2{font-size:clamp(30px,6vw,72px)!important;white-space:normal}
+html:not(.js) .cap p.facts,html.failed .cap p.facts{flex-wrap:wrap;white-space:normal}
+html:not(.js) .hint,html.failed .hint{display:none}
+html:not(.js) .still,html.failed .still{display:flex;flex-direction:column;align-items:center;order:0}
+.still i{display:block;width:clamp(120px,22vw,200px);height:clamp(18px,3.2vw,30px);border-radius:8px;background:var(--shape-lid)}
+.still b{display:block;width:clamp(130px,24vw,216px);height:clamp(140px,26vw,232px);margin-top:4px;border-radius:14px 14px 30px 30px;border:3px solid var(--shape);background:rgba(255,255,255,.06)}
+html:not(.js) #flavors,html.failed #flavors{height:auto;margin-top:0;pointer-events:auto;background:var(--ground)}
+html:not(.js) #flavors .pin,html.failed #flavors .pin{position:static;height:auto;overflow:visible;opacity:1!important;visibility:visible!important;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:clamp(48px,9vh,96px) 16px clamp(60px,10vh,110px)}
+html:not(.js) .fl-head,html.failed .fl-head,html:not(.js) .fl-foot,html.failed .fl-foot{position:static;padding:0}
+html:not(.js) .fl-head h2,html.failed .fl-head h2{font-size:clamp(34px,9vw,96px);white-space:normal}
+html:not(.js) #grab,html.failed #grab{position:static;transform:none;cursor:default;width:clamp(130px,24vw,216px)!important;height:clamp(150px,28vw,250px)!important;border-radius:14px 14px 30px 30px;border-top:clamp(18px,3.2vw,30px) solid var(--shape-lid);background:var(--food);transition:background .3s}
+html:not(.js) .drag-hint,html.failed .drag-hint{display:none}
+html:not(.js) .arrow,html.failed .arrow{display:none}   /* the tabs are enough on the plain page */
+html:not(.js) .fl-foot,html.failed .fl-foot{pointer-events:auto;width:100%}
+html:not(.js) .picker,html.failed .picker{pointer-events:auto;flex-wrap:wrap;justify-content:center;width:auto}
+html:not(.js) .dots,html.failed .dots{flex-wrap:wrap;width:auto;display:flex}
+html:not(.js) #signup,html.failed #signup{border-radius:0}
+/* without JavaScript the tabs, arrows and form cannot do anything: the tabs become a plain list, the form says so */
+html:not(.js) .arrow,html:not(.js) #form .btn{display:none}
+html:not(.js) .dots button{pointer-events:none;background:transparent;color:var(--ink)}
+
+/* ---------- placeholder pages (privacy, terms, accessibility) ---------- */
+body.stub{background:var(--page);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:var(--pad)}
+body.stub main{max-width:34em}
+body.stub h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,8vw,84px);line-height:1}
+body.stub p{margin-top:16px;font-size:18px}
+/* written pages (privacy, terms: drafts until Josef approves them) and the not-found page */
+body.doc{place-items:start center}
+body.doc main{max-width:40em;padding:clamp(12px,5vh,56px) 0}
+body.doc h2{font-family:var(--sans);font-weight:600;font-size:21px;line-height:1.25;margin-top:34px}
+body.doc ul{margin:10px 0 0;padding-left:1.2em;font-size:18px}
+body.doc li{margin-top:8px}
+body.doc .draft{border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px;font-weight:500}
+body.doc .date{color:var(--ink-soft)}
+body.lost{background:var(--stage);color:var(--stage-ink);text-align:center}
+body.lost .wm{font-size:clamp(64px,14vw,140px);padding-bottom:.18em}
+body.lost .btn{margin-top:26px;background:var(--btn-deep);color:var(--btn-deep-ink)}
+@media (hover:hover) and (pointer:fine){body.lost .btn:hover{background:var(--btn-deep-hover)}}
+
+/* ---------- Josef's pick (24 Dec 2026): no boxes and no offset blocks, thin lines, one solid button.
+   The sign-up stands in the same room as the jar. These rules finish the ones above. ---------- */
+.btn{border:0;box-shadow:none;background:var(--btn);color:var(--btn-ink);min-height:54px;transition:background .2s,color .2s,transform .15s}
+.btn:active{transform:scale(.98);box-shadow:none}
+.foot .btn{background:var(--btn-deep);color:var(--btn-deep-ink);box-shadow:none}
+.arrow{border-width:1.5px;background:transparent}
+.dots button{border-width:1.5px}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:none;box-shadow:none;background:var(--btn-hover)}
+  .foot .btn:hover{background:var(--btn-deep-hover)}
+  .arrow:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+}
+#signup{background:transparent;border-radius:0;min-height:100vh;min-height:100svh}
+.wrap{max-width:1040px;grid-template-columns:1fr minmax(0,440px);grid-template-rows:auto auto;gap:26px clamp(28px,6vw,90px);align-items:start;align-content:center}
+.su-jar{display:block;grid-column:1;grid-row:1/3;align-self:stretch;min-height:min(58vh,520px)}
+.su-copy{grid-column:2;align-items:flex-start;text-align:left}
+.su-card{grid-column:2;border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+#suTitle{font-size:clamp(34px,4.4vw,64px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.4vw,20px)}
+.field input{border-width:1.5px;border-radius:12px;padding:8px 14px}
+/* flavor picks look like the flavor tabs: a pill that fills in when picked */
+.chips span{border-width:1.5px;background:transparent;font-size:15px;padding:8px 16px}
+@media (max-width:760px),(max-aspect-ratio:82/100){
+  .wrap{grid-template-columns:1fr;gap:14px}
+  .su-jar{grid-row:auto;min-height:0;height:min(26vh,210px)}
+  .su-copy,.su-card{grid-column:1}
+  .su-copy{align-items:center;text-align:center}
+  #signup{padding-top:28px;padding-bottom:40px}
+  .chips span{justify-content:center;padding:6px 8px}
+}
+/* the plain page has no live jar: solid background, no space kept for it */
+html:not(.js) #signup,html.failed #signup{background:var(--page);min-height:0}
+html:not(.js) #suTitle,html.failed #suTitle{color:var(--heading)}
+html:not(.js) .note,html.failed .note{color:var(--error)}
+html:not(.js) .su-jar,html.failed .su-jar{display:none}
+html:not(.js) .wrap,html.failed .wrap{grid-template-columns:minmax(0,440px);justify-content:center}
+html:not(.js) .su-copy,html.failed .su-copy,html:not(.js) .su-card,html.failed .su-card{grid-column:1}
+
+/* desktop sign-up: the words and the form hold their own beside the jar */
+@media (min-width:761px) and (min-aspect-ratio:82/100){
+  .wrap{max-width:1160px;grid-template-columns:1fr minmax(0,520px)}
+  #suTitle{font-size:clamp(44px,5.4vw,84px)}
+  .lead{font-size:clamp(19px,1.6vw,24px)}
+  .promise{font-size:19px}
+  .field label,.chips legend{font-size:16px}
+  .field input{font-size:18px;min-height:56px}
+  .chips span{font-size:16px;min-height:46px;padding:8px 18px}
+  #form{gap:18px}
+  #form .btn{min-height:60px;font-size:26px}
+}
+
+/* ---------- keyboard, screen readers and focus (added last; these rules finish the ones above) ---------- */
+/* Story captions and the flavors view stay in the accessibility tree: opacity alone hides them from the eye. */
+.cap,#flavors .pin{visibility:visible}
+/* One focus ring everywhere, in the colour that reads on the ground it is drawn on: paper on the night stage and the deep grounds, ink on the light ones. */
+:root{--focus:var(--stage-ink)}
+#flavors,html.js:not(.failed) #signup{--focus:var(--on)}
+html:not(.js) #signup,html.failed #signup{--focus:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.field input:focus-visible,.chips input:focus-visible+span{outline-color:var(--focus)}
+main:focus,h2:focus{outline:none}   /* focus is only parked here after a jump (skip link, "one more dance"); nothing to operate */
+/* skip links: the first two Tab stops, shown only while focused */
+.skip{position:fixed;left:var(--pad);top:12px;z-index:120;transform:translateY(-400%);display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--stage-ink);background:var(--stage);color:var(--stage-ink);font-weight:600;text-decoration:none}
+.skip:focus{transform:none;outline-color:var(--stage-ink)}
+/* the jar as a slider: the input covers the jar, is not painted and leaves the pointer to the drag handle; its ring is drawn round the jar */
+#spin{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none;outline:none}
+#flPin.keys #grab{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 9px rgba(43,15,24,.72)}
+#flavors .arrow:focus-visible{box-shadow:0 0 0 9px rgba(43,15,24,.72)}   /* the arrows stand over the side jars on a phone: same two-tone ring */   /* two-tone ring: a dark band each side of the light line, because the ring crosses both the dark stage and the pale jars standing behind */
+html:not(.js) #spin,html.failed #spin{display:none}
+/* "drag to spin" bows out after the first spin; with keyboard focus on the jar it reads "arrow keys to spin" */
+.drag-hint{transition:opacity .3s}
+.h-keys,#flPin.keys .h-drag{display:none}
+#flPin.keys .h-keys{display:inline}
+#flPin.spun .drag-hint{opacity:0}
+#flPin.keys .drag-hint{opacity:1;display:block}
+/* the flavor buttons are a plain group of pressed / not pressed buttons */
+.dots button[aria-pressed=true],.dots button[aria-pressed=true]:hover{background:var(--ink);color:var(--paper)}
+html:not(.js) .dots button[aria-pressed=true]{background:transparent;color:var(--ink)}
+/* the three facts are a list (same look as before) */
+.cap ul.facts{list-style:none;margin:0;padding:0;display:flex;gap:1.4em;justify-content:center;font-size:clamp(17px,1.7vw,30px);font-weight:500;color:var(--stage-soft);white-space:nowrap}
+html:not(.js) .cap ul.facts,html.failed .cap ul.facts{flex-wrap:wrap;white-space:normal}
+@media (max-width:760px),(max-aspect-ratio:82/100){.cap ul.facts{font-size:16px;gap:.9em;flex-wrap:wrap;white-space:normal;padding:0 14px}}
+/* the scene sentences describe the moving picture: not shown on the plain page, where there is none */
+html:not(.js) .cap p.sr,html.failed .cap p.sr{display:none}
+/* a state never rests on colour alone when the system swaps the colours */
+@media (forced-colors:active){
+  .dots button[aria-pressed=true],.chips input:checked+span{outline:2px solid Highlight;outline-offset:-5px}
+  :focus-visible,#flPin.keys #grab,.field input:focus-visible,.chips input:focus-visible+span{outline:3px solid Highlight;outline-offset:3px}
+}
+/* very short windows (a phone on its side, a page zoomed far in): the name and the buttons close up so the jar keeps its room */
+@media (max-height:430px){
+  .fl-head{top:8px;gap:2px}
+  .fl-foot{flex-direction:row;flex-wrap:wrap;justify-content:center;bottom:10px;gap:8px 12px}
+  .fl-foot .btn{min-height:44px;font-size:20px}
+  .drag-hint{flex-basis:100%;text-align:center;line-height:1}
+}
+.foot .legal a{min-width:44px;justify-content:center}   /* a short word is still a 44 px target */
+/* text on the stage keeps a soft halo of the stage colour, so a passing beam or light spot never washes it out (measured: tools/a11y.cjs contrast) */
+.cap-hero p,.hint,.cap .facts{text-shadow:0 0 2px var(--stage),0 0 6px var(--stage),0 0 14px var(--stage),0 0 28px var(--stage)}
+.cap h2{text-shadow:0 0 6px color-mix(in srgb,var(--stage) 55%,transparent),0 0 26px color-mix(in srgb,var(--stage) 85%,transparent)}
+html:not(.js) .cap *,html.failed .cap *{text-shadow:none}
+/* a written page (the accessibility statement): headings, lists and a ring that reads on the light page */
+body.stub{--focus:var(--ink)}
+body.doc{place-items:start center}
+body.doc main{padding:clamp(24px,6vh,72px) 0}
+body.doc h2{font-family:var(--sans);font-size:21px;font-weight:700;line-height:1.25;margin:34px 0 0}
+body.doc ul{margin:6px 0 0;padding-left:1.15em}
+body.doc li{font-size:18px;margin-top:10px}
+body.doc .draft{font-weight:600}
+body.doc a{display:inline-flex;align-items:center;min-height:44px}
+/* One rule for "phone layout": the scene lays itself out as a phone only when the window is taller than wide (main.js, aspect under 0.82).
+   A narrow window that is wider than tall (a phone on its side, a small or zoomed-in desktop window) keeps the desktop story and picker. */
+@media (max-width:760px) and (min-aspect-ratio:82/100){
+  .cap-hero{left:var(--pad);right:auto;top:auto;bottom:clamp(14px,7vh,92px);align-items:flex-start;text-align:left}
+  .cap-hero .hint{justify-content:flex-start}
+  .cap-side{width:auto;align-items:flex-start;text-align:left}
+  .cap-side:has(.facts){align-items:center}
+  .cap ul.facts{flex-wrap:nowrap;white-space:nowrap;padding:0;font-size:14px}
+  .fl-foot{top:auto;bottom:clamp(10px,5vh,48px);padding-bottom:0;pointer-events:auto}
+  .picker{width:auto;pointer-events:auto;flex-wrap:wrap;justify-content:center;gap:8px}
+  .arrow{position:static;margin-top:0}
+  .dots{display:flex;flex-wrap:wrap;width:auto}
+  .dots button{padding:6px 12px}
+}
+
+/* ---- studio photographs over the live jars while they stand still (ui.js places each on its jar and fades it; the live jars do all the moving). ?live, ?3d, ?grey and ?still show the live jars alone ---- */
+.fl-photo{display:none}
+html.photo:not(.failed) .fl-photo{display:block;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+@media (pointer:coarse){html.photo:not(.failed) .fl-photo{height:100lvh;bottom:auto}}   /* the same box as the 3D canvas */
+.fl-photo .ph{position:absolute;left:0;top:0;width:100px;height:100px;opacity:0;visibility:hidden;will-change:transform,opacity;transition:opacity var(--o,.22s) ease-in,visibility 0s var(--o,.22s);
+  -webkit-mask:var(--jar-mask) 0 0/100% 100% no-repeat;mask:var(--jar-mask) 0 0/100% 100% no-repeat}
+.fl-photo .ph.on{opacity:1;visibility:visible;transition:opacity .7s cubic-bezier(.33,0,.2,1) var(--d,0s),visibility 0s}   /* slow in: the photograph lies exactly on the live jar, so this reads as the light coming up on it */
+.fl-photo .ph img{display:block;width:100%;height:100%}
+.fl-photo .ph canvas{position:absolute}
+html.reduced .fl-photo .ph,html.reduced .fl-photo .ph.on{transition:none}
+
+/* ---- sign-up flavor choices: four equal tiles, two by two, each with a tick ring, so it reads as "pick any" and no tile is left alone on a row ---- */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips legend{grid-column:1/-1}
+.chips span{width:100%;justify-content:flex-start;gap:10px;min-height:52px;padding:8px 12px 8px 10px;border-radius:16px;line-height:1.15;transition:background .2s,color .2s,transform .12s}
+.chips span::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;opacity:.75;transition:background .2s,opacity .2s}
+.chips span::after{content:"";position:absolute;left:20px;top:50%;width:6px;height:11px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-62%) rotate(45deg) scale(.4);opacity:0;transition:opacity .15s,transform .2s cubic-bezier(.3,1.5,.5,1)}
+.chips input:checked+span::before{background:currentColor;opacity:1}
+.chips input:checked+span::after{opacity:1;transform:translateY(-62%) rotate(45deg) scale(1)}
+.chips label:active span{transform:scale(.97)}
+@media (hover:hover){.chips label:hover input:not(:checked)+span{background:color-mix(in srgb,var(--ink) 12%,transparent)}}
+html.reduced .chips span,html.reduced .chips span::after{transition:none}
+@media (max-width:640px){.chips span{justify-content:flex-start;padding:6px 8px 6px 9px;gap:8px}.chips span::after{left:19px}}
+
+/* ---- experiment: the flavor tabs are colour only, each in its flavor's own lid colour. The name is the big heading over the jar; the tab keeps its name for screen readers and as a tooltip. ---- */
+#dots button:nth-child(1),.chips input[value=og]+span{--sw:#e88ebf}
+#dots button:nth-child(2),.chips input[value=choc]+span{--sw:#b9825a}
+#dots button:nth-child(3),.chips input[value=cinn]+span{--sw:#ff8b4c}
+#dots button:nth-child(4),.chips input[value=blue]+span{--sw:#7fa8fe}
+html.grey #dots button,html.grey .chips span{--sw:#9a9a9a}
+html.js:not(.failed) #dots{display:flex;width:auto;gap:16px;align-items:center}
+html.js:not(.failed) #dots button,html.js:not(.failed) #dots button:hover{position:relative;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2.5px solid var(--ink);background:var(--sw);transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .2s}
+html.js:not(.failed) #dots button span{position:absolute;left:50%;top:50%;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:14px}
+html.js:not(.failed) #dots button[aria-pressed=true]{transform:scale(1.16);box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--ink)}
+@media (hover:hover){html.js:not(.failed) #dots button:not([aria-pressed=true]):hover{transform:scale(1.08)}}
+html.reduced #dots button{transition:none}
+/* the sign-up tiles carry the same colours: the ring is the flavor's colour, the tick lands in it */
+.chips span::before{background:var(--sw);opacity:1}
+.chips input:checked+span::before{background:var(--sw)}
+.chips span::after{border-color:#2b0f18}
+
+/* ---- the buttons show each flavor's own lid-top logo (the real lid art, only scaled) instead of a flat colour ---- */
+#dots button:nth-child(1),.chips input[value=og]+span{--lid:url(assets/jar/lid-og.webp)}
+#dots button:nth-child(2),.chips input[value=choc]+span{--lid:url(assets/jar/lid-choc.webp)}
+#dots button:nth-child(3),.chips input[value=cinn]+span{--lid:url(assets/jar/lid-cinn.webp)}
+#dots button:nth-child(4),.chips input[value=blue]+span{--lid:url(assets/jar/lid-blue.webp)}
+html.js:not(.failed) #dots{gap:14px}
+html.js:not(.failed) #dots button,html.js:not(.failed) #dots button:hover{width:52px;height:52px;border:0;background:var(--sw) var(--lid) center/cover no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+html.js:not(.failed) #dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--ink)}
+.chips span::before,.chips input:checked+span::before{width:34px;height:34px;border:0;background:var(--sw) var(--lid) center/cover no-repeat}
+.chips span{padding-left:8px}
+.chips span::after{left:auto;right:16px;width:7px;height:13px;border-color:var(--paper)}
+.chips span{padding-right:38px}
+html.grey #dots button,html.grey .chips span::before{filter:grayscale(1)}
+@media (max-width:640px){.chips span::before{width:30px;height:30px}.chips span{padding-right:30px}.chips span::after{right:13px;left:auto}}
+/* a quiet fixed outline (it was the text colour, which the contrast check then read as low-contrast text over the lid art) */
+.chips span::before,.chips input:checked+span::before{box-shadow:0 0 0 1.5px rgba(43,15,24,.4)}
+/* the chosen tab already wears a selection ring: the keyboard focus ring goes outside it, onto the room colour, so it stays visible */
+html.js:not(.failed) #dots button[aria-pressed=true]:focus-visible{outline-offset:8px}

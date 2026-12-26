@@ -1,0 +1,3 @@
+# Preview. Kept out of search by a noindex header and tag.
+User-agent: *
+Allow: /

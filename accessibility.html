@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-state="draft">
+<head>
+<meta charset="utf-8">
+<title>moovy: accessibility</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="stub doc">
+<!-- DRAFT for Josef. Facts only: every line under "What we checked" names the checks behind it (data-tests; the ids are the ones
+     tools/a11y.cjs, tools/overlap.cjs and tools/greycheck.cjs print, results in build/plan/access-results.md). A line whose checks do
+     not all pass moves to "What we have not checked". Nothing here goes live before Josef approves the words. -->
+<main>
+  <h1>accessibility</h1>
+  <p class="draft">Draft. These words are not approved yet.</p>
+  <p>We want everyone to be able to use this site. This page says what we checked, how we checked it, and what we have not checked yet.</p>
+  <p>Last checked: 24 December 2026, in Google Chrome 159 on a Mac, at 1440 by 900 and 390 by 844 pixels, with automated tests we wrote for this site.</p>
+
+  <h2>What we checked</h2>
+  <ul>
+    <li data-tests="K2a K3 K6a K6b K8">You can reach and use every button, link and form field with a keyboard alone.</li>
+    <li data-tests="K2b C4">Every control shows a clear outline when it has keyboard focus.</li>
+    <li data-tests="K4a K4d K4e">The jar turns with the arrow keys.</li>
+    <li data-tests="K1a K1b">Two links at the top of the page skip the story and take you to the flavors or the sign-up.</li>
+    <li data-tests="S1 S2 S3 S4 S6 T1 T2 T4">Every button, link and field has a text name, and each animated scene has a written description. We checked this in the page itself, not with a screen reader.</li>
+    <li data-tests="C1-3">Text has a contrast of at least 4.5 to 1, or 3 to 1 for large text, measured against what is really behind it.</li>
+    <li data-tests="R1 R2 R3 R6">If your device asks for reduced motion, the story is shown as six still scenes and nothing moves on its own.</li>
+    <li data-tests="F1 F2">In our measurements nothing flashed more than 2.5 times a second, on its own or in one scroll through the story.</li>
+    <li data-tests="OV Z1">Text does not sit on top of the jar, and the page does not scroll sideways, on screens from 320 pixels wide.</li>
+    <li data-tests="P-3d P-js P-walk">If the 3D picture cannot run, the same words, flavors and form are shown as a plain page.</li>
+  </ul>
+
+  <h2>What we have not checked</h2>
+  <ul>
+    <li>We have not tested with a screen reader yet.</li>
+    <li>We have not tested on a real phone, with larger text settings, with voice control or with Windows contrast themes.</li>
+    <li>When you make a mistake in the sign-up form, the message appears and the field takes focus, but the field is not yet marked as wrong for screen readers.</li>
+    <li>We have not had an independent audit, and we do not claim to meet any standard.</li>
+    <li>The labels on the jars are part of the 3D picture. You cannot select or translate them. The ingredients are also on the page as text.</li>
+  </ul>
+
+  <h2>Tell us</h2>
+  <p>If something does not work for you, write to <a href="mailto:hello@eatmoovy.com">hello@eatmoovy.com</a>.</p>
+  <p><a href="./">back to moovy</a></p>
+</main>
+</body>
+</html>
