@@ -51,7 +51,7 @@ h1,h2,p{margin:0}
 .still{display:none}
 
 /* ---------- flavors ---------- */
-#flavors{position:relative;z-index:2;height:330vh;margin-top:-200vh;color:var(--ink);pointer-events:none}
+#flavors{position:relative;z-index:2;height:270vh;margin-top:-200vh;color:var(--ink);pointer-events:none}
 #flavors .pin{opacity:0;visibility:hidden;touch-action:pan-y}
 #flavors .pin.on{pointer-events:auto}
 .fl-head{position:absolute;left:0;right:0;top:clamp(28px,7vh,110px);text-align:center;padding:0 16px;display:flex;flex-direction:column;gap:8px;align-items:center}
