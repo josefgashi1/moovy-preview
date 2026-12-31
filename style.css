@@ -348,8 +348,6 @@ html.photo:not(.failed) .fl-photo{display:block;position:fixed;inset:0;z-index:0
 .fl-photo .ph img{display:block;width:100%;height:100%}
 .fl-photo .ph canvas{position:absolute}
 html.reduced .fl-photo .ph,html.reduced .fl-photo .ph.on{transition:none}
-.fl-photo .ph.film{z-index:12;-webkit-mask:none;mask:none}
-.fl-photo .ph.film canvas{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%)}   /* trial opening: what comes in from above (the pour, the lid) arrives out of nothing, not from a cut edge */
 
 /* ---- sign-up flavor choices: four equal tiles, two by two, each with a tick ring, so it reads as "pick any" and no tile is left alone on a row ---- */
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
