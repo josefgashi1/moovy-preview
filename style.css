@@ -145,7 +145,7 @@ html.failed .err{color:var(--error)}
   .fl-head{top:clamp(20px,5vh,70px)}
   .fl-head h2{font-size:clamp(26px,min(11.5vw,(100vw - 32px)/9.3),56px)}   /* the longest name (strawberry matcha, 9.05 em wide) fits the screen; every name is the same size */
   /* arrows sit either side of the jar; the four tabs are a two by two grid under it */
-  .fl-foot{top:0;bottom:0;justify-content:flex-end;gap:10px;padding-bottom:16px;pointer-events:none}
+  .fl-foot{top:0;bottom:0;justify-content:flex-end;gap:22px;padding-bottom:16px;pointer-events:none}
   .fl-foot>*,.picker>*{pointer-events:auto}
   .picker{pointer-events:none;width:100%;justify-content:center}
   .arrow{position:absolute;top:52%;margin-top:-22px}.arrow.prev{left:10px}.arrow.next{right:10px}
