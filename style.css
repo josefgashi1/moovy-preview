@@ -156,7 +156,7 @@ html.failed .err{color:var(--error)}
   #form{gap:12px}
   .promise{font-size:16px}
   .field input{min-height:48px}
-  .chips{display:grid;grid-template-columns:1fr 1fr}
+  .chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chips label{min-width:0}
   .chips legend{grid-column:1/-1;margin-bottom:0}
   .chips span{width:100%;padding:6px 10px;font-size:15px}
 }
@@ -365,7 +365,7 @@ html.reduced .chips span,html.reduced .chips span::after{transition:none}
 /* ---- experiment: the flavor tabs are colour only, each in its flavor's own lid colour. The name is the big heading over the jar; the tab keeps its name for screen readers and as a tooltip. ---- */
 #dots button:nth-child(1),.chips input[value=og]+span{--sw:#e88ebf}
 #dots button:nth-child(2),.chips input[value=choc]+span{--sw:#b9825a}
-#dots button:nth-child(3),.chips input[value=cinn]+span{--sw:#ff8b4c}
+#dots button:nth-child(3),.chips input[value=matcha]+span{--sw:#a5dc7d}
 #dots button:nth-child(4),.chips input[value=blue]+span{--sw:#7fa8fe}
 html.grey #dots button,html.grey .chips span{--sw:#9a9a9a}
 html.js:not(.failed) #dots{display:flex;width:auto;gap:16px;align-items:center}
@@ -382,7 +382,7 @@ html.reduced #dots button{transition:none}
 /* ---- the buttons show each flavor's own lid-top logo (the real lid art, only scaled) instead of a flat colour ---- */
 #dots button:nth-child(1),.chips input[value=og]+span{--lid:url(assets/jar/lid-og.webp)}
 #dots button:nth-child(2),.chips input[value=choc]+span{--lid:url(assets/jar/lid-choc.webp)}
-#dots button:nth-child(3),.chips input[value=cinn]+span{--lid:url(assets/jar/lid-cinn.webp)}
+#dots button:nth-child(3),.chips input[value=matcha]+span{--lid:url(assets/jar/lid-matcha.webp)}
 #dots button:nth-child(4),.chips input[value=blue]+span{--lid:url(assets/jar/lid-blue.webp)}
 html.js:not(.failed) #dots{gap:14px}
 html.js:not(.failed) #dots button,html.js:not(.failed) #dots button:hover{width:52px;height:52px;border:0;background:var(--sw) var(--lid) center/cover no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.3)}
